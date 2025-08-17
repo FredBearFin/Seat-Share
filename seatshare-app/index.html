@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SeatShare — Simple Trip Carpool Seats</title>
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"></div>
+    <div>SeatShare</div>
+  </div>
+  <div id="envBadge" class="env-badge local">Local Demo Mode</div>
+</header>
+
+<main class="grid">
+  <!-- DRIVER: Create Trip -->
+  <section class="card half" id="createTripCard">
+    <div class="hd">Start a Trip (Driver)</div>
+    <div class="bd">
+      <div class="row">
+        <div>
+          <label>Trip name</label>
+          <input id="tripName" placeholder="e.g., Nashville Weekend" />
+        </div>
+        <div>
+          <label>Your name (organizer)</label>
+          <input id="organizerName" placeholder="e.g., Alex" />
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div><label>Driver name</label><input id="carDriver" placeholder="e.g., Sam"/></div>
+        <div style="max-width:180px"><label>Seats</label><input id="carSeats" type="number" min="1" max="12" value="4"/></div>
+      </div>
+      <div class="row">
+        <div><label>Car label (optional)</label><input id="carLabel" placeholder="e.g., Blue Subaru"/></div>
+        <div style="max-width:220px"><label>Driver PIN (4–8 digits)</label><input id="carPin" type="password" inputmode="numeric" placeholder="set a PIN"/></div>
+      </div>
+      <div class="actions" style="margin-top:6px">
+        <button id="addCarBtn" class="secondary">Add Car</button>
+        <div class="help">Each driver should have their own car + PIN so they can accept/deny seat requests for that car.</div>
+      </div>
+      <div id="carList" class="list" style="margin-top:12px"></div>
+      <div class="sep"></div>
+      <div class="actions">
+        <button id="createTripBtn">Create Trip</button>
+        <button id="resetCarsBtn" class="ghost">Reset cars</button>
+      </div>
+      <div id="createTripResult" class="hidden" style="margin-top:14px">
+        <div class="pill">Trip Code: <strong id="tripCode"></strong></div>
+        <div class="help" style="margin-top:8px">
+          Share this link: <a class="link" id="shareLink" href="#">Open trip</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIDER: Join Trip -->
+  <section class="card half" id="joinTripCard">
+    <div class="hd">Join a Trip (Rider)</div>
+    <div class="bd">
+      <div class="row">
+        <div style="max-width:200px">
+          <label>Trip code</label>
+          <input id="joinCode" placeholder="e.g., 7K2QXH" />
+        </div>
+        <div>
+          <label>Your name</label>
+          <input id="riderName" placeholder="e.g., Jordan" />
+        </div>
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button id="joinTripBtn">View Cars</button>
+      </div>
+
+      <div id="riderView" class="hidden" style="margin-top:14px">
+        <div class="help" id="tripTitle"></div>
+        <div id="carsForRiders" class="list" style="margin-top:8px"></div>
+        <div id="myRequests" class="list" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRIVER: Manage Trip -->
+  <section class="card" id="manageTripCard">
+    <div class="hd">Manage Trip (Drivers)</div>
+    <div class="bd">
+      <div class="row">
+        <div style="max-width:220px">
+          <label>Trip code</label>
+          <input id="manageCode" placeholder="Enter trip code"/>
+        </div>
+        <div class="actions">
+          <button id="loadManageBtn" class="secondary">Load</button>
+        </div>
+      </div>
+      <div id="manageWrap" class="hidden" style="margin-top:10px">
+        <div class="help" id="manageTitle"></div>
+        <div id="carsForDrivers" class="list" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTNOTE -->
+  <section class="card">
+    <div class="bd small">
+      <strong>How it works</strong>: Organizers add cars (with seats + a per-car driver PIN). Riders open the trip and request a seat.
+      Drivers unlock their car with the PIN to accept/deny requests. Seats fill as requests are accepted.
+      <div class="sep"></div>
+      <div class="help">
+        <strong>Multi-user setup:</strong> Replace the <code class="inline">firebaseConfig</code> placeholders in script.js with your Firebase web config, enable Anonymous Auth + Firestore, and publish this app.
+        Without Firebase, it runs locally in your browser (good for testing).
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- Firebase (optional, for multi-user real-time mode) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-firestore-compat.js"></script>
+
+<!-- Application logic -->
+<script src="script.js"></script>
+</body>
+</html>
